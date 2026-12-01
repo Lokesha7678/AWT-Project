@@ -27,7 +27,7 @@ function App() {
     }
 
     try {
-      const response = await fetch('http://localhost:5000/api/scan', {
+      const response = await fetch('/api/scan', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
@@ -39,7 +39,7 @@ function App() {
         setError(data.error || 'Scanning failed.');
       }
     } catch (err) {
-      setError('Failed to connect to backend server. Make sure it is running on port 5000.');
+      setError('Failed to connect to the server. Please try again.');
     } finally {
       setLoading(false);
     }
